@@ -81,3 +81,9 @@ msgstr "Invalid CSRF token"
 
 msgid "Select/Unselect All"
 msgstr "Select/Unselect All"
+
+msgid "Configuration saved"
+msgstr "Configuration saved"
+
+msgid "The NexTool Smart Assign module is active and handles ticket assignment. This plugin is paused to avoid assigning the same ticket twice."
+msgstr "The NexTool Smart Assign module is active and handles ticket assignment. This plugin is paused to avoid assigning the same ticket twice."

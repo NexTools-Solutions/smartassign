@@ -1,214 +1,218 @@
 <?php
 
-require_once 'IHookItemHandler.php';
-
-class PluginSmartAssignTicketHookHandler extends CommonDBTM implements IPluginSmartAssignHookItemHandler {
+class PluginSmartassignTicketHandler implements PluginSmartassignItemHandlerInterface
+{
+    // Constantes numericas (CommonITILActor::ASSIGN = 2, CommonITILObject::INCOMING = 1 / ASSIGNED = 2)
+    private const ACTOR_ASSIGN = 2;
+    private const STATUS_INCOMING = 1;
+    private const STATUS_ASSIGNED = 2;
+    private const STATUS_SOLVED = 5;
+    private const STATUS_CLOSED = 6;
 
     protected $DB;
     protected $rrAssignmentsEntity;
 
-    public function __construct() {
+    public function __construct()
+    {
         global $DB;
 
         $this->DB = $DB;
-        $this->rrAssignmentsEntity = new PluginSmartAssignRRAssignmentsEntity();
+        $this->rrAssignmentsEntity = new PluginSmartassignAssignmentStore();
     }
 
-    public function itemAdded(CommonDBTM $item) {
-        PluginSmartAssignLogger::addWarning(__METHOD__ . " - Item Type: " . $item->getType());
+    public function itemAdded(CommonDBTM $item)
+    {
         if ($item->getType() !== 'Ticket') {
             return;
         }
-        PluginSmartAssignLogger::addWarning(__METHOD__ . " - TicketId: " . $this->getTicketId($item));
-        PluginSmartAssignLogger::addWarning(__METHOD__ . " - CategoryId: " . $this->getTicketCategory($item));
         $this->assignTicket($item);
     }
 
-    protected function getTicketId(CommonDBTM $item) {
-        return $item->fields['id'];
+    protected function getTicketId(CommonDBTM $item)
+    {
+        return (int) $item->fields['id'];
     }
 
-    protected function getTicketCategory(CommonDBTM $item) {
-        return $item->fields['itilcategories_id'];
+    protected function getTicketCategory(CommonDBTM $item)
+    {
+        return (int) ($item->fields['itilcategories_id'] ?? 0);
     }
 
-    public function getGroupsUsersByCategory($categoryId) {
-        $sql = <<< EOT
-                SELECT 
-                    c.name AS Category,
-                    c.completename AS CategoryCompleteName,
-                    g.name AS 'Group',
-                    gu.id AS UserGroupId,
-                    gu.users_id AS UserId,
-                    u.name AS Username,
-                    u.firstname AS UserFirstname,
-                    u.realname AS UserRealname
-                FROM
-                    glpi_itilcategories c
-                        JOIN
-                    glpi_groups g ON c.groups_id = g.id
-                        JOIN
-                    glpi_groups_users gu ON gu.groups_id = g.id
-                        JOIN
-                    glpi_users u ON gu.users_id = u.id
-                WHERE
-                    c.id = {$categoryId}
-                ORDER BY gu.id ASC
-EOT;
-        $resultCollection = $this->DB->queryOrDie($sql, $this->DB->error());
-        $resultArray = iterator_to_array($resultCollection);
-        PluginSmartAssignLogger::addWarning(__METHOD__ . ' - result array: ', $resultArray);
-        return $resultArray;
+    /**
+     * Membros do grupo encarregado da categoria, em ordem estavel (ordem de entrada no grupo)
+     */
+    public function getGroupsUsersByCategory($categoryId)
+    {
+        $groupId = $this->rrAssignmentsEntity->getGroupByItilCategory($categoryId);
+        if ($groupId === false) {
+            return [];
+        }
+        return $this->getGroupMembers($groupId);
     }
 
-	protected function assignTicket(CommonDBTM $item) {
-		// Obtenção da categoria do ticket
-		$itilcategoriesId = $this->getTicketCategory($item);
+    protected function getGroupMembers($groupId)
+    {
+        $members = [];
+        $iterator = $this->DB->request([
+            'SELECT'     => ['gu.id AS UserGroupId', 'gu.users_id AS UserId'],
+            'FROM'       => 'glpi_groups_users AS gu',
+            'INNER JOIN' => [
+                'glpi_users AS u' => ['ON' => ['u' => 'id', 'gu' => 'users_id']],
+            ],
+            'WHERE'      => ['gu.groups_id' => (int) $groupId],
+            'ORDER'      => 'gu.id ASC',
+        ]);
+        foreach ($iterator as $row) {
+            $members[] = $row;
+        }
+        return $members;
+    }
 
-		// Verifica se itilcategoriesId não está definido ou é inválido
-		if (!$itilcategoriesId) {
-			return;  // Ignora a execução se itilcategoriesId não for válido
-		}
-
-		if ($this->rrAssignmentsEntity->getOptionAutoAssignMode() === 0) {
-			// Modo balanceamento ativo
-			$groupId = $this->rrAssignmentsEntity->getGroupByItilCategory($itilcategoriesId);
-
-			if ($groupId === false) {
-				PluginSmartAssignLogger::addWarning(__FUNCTION__ . ' - Grupo não encontrado para a categoria: ' . $itilcategoriesId);
-				return;
-			}
-
-			$extraCondition = '';
-			if ($this->rrAssignmentsEntity->getOptionAutoAssignType() === 1) {
-				$extraCondition = "AND t.itilcategories_id = {$itilcategoriesId}";
-			}
-
-			$sql = <<<EOT
-					SELECT tu.users_id, COUNT(t.id) AS active_tickets
-					FROM glpi_tickets_users tu
-					JOIN glpi_tickets t ON tu.tickets_id = t.id
-					JOIN glpi_groups_users gu ON tu.users_id = gu.users_id
-					JOIN glpi_groups_tickets gt ON t.id = gt.tickets_id
-					WHERE tu.type = 2
-					AND t.status NOT IN (5, 6)
-					AND t.is_deleted = 0
-					AND gu.groups_id = {$groupId}
-					AND gt.groups_id = {$groupId}
-					AND gt.type = 2
-					{$extraCondition}
-					GROUP BY tu.users_id
-					ORDER BY active_tickets ASC, tu.users_id ASC
-					LIMIT 1;
-			EOT;
-			$resultCollection = $this->DB->queryOrDie($sql, $this->DB->error());
-			$resultArray = iterator_to_array($resultCollection);
-
-			if (count($resultArray) === 0) {
-				PluginSmartAssignLogger::addWarning(__FUNCTION__ . ' - Nenhum técnico disponível no grupo: ' . $groupId);
-				return;
-			}
-
-			$userId = $resultArray[0]['users_id'];
-		} else {
-			// Modo rodízio
-			if (($lastAssignmentIndex = $this->getLastAssignmentIndex($item)) === false) {
-				PluginSmartAssignLogger::addWarning(__FUNCTION__ . ' - Nada a fazer (categoria desativada ou não configurada; índice: ' . $lastAssignmentIndex . ')');
-				return;
-			}
-
-			$categoryGroupMembers = $this->getGroupsUsersByCategory($this->getTicketCategory($item));
-			if (count($categoryGroupMembers) === 0) {
-				PluginSmartAssignLogger::addWarning(__FUNCTION__ . ' - Categoria sem grupo ou grupo sem usuários');
-				return;
-			}
-
-			$newAssignmentIndex = isset($lastAssignmentIndex) ? $lastAssignmentIndex + 1 : 0;
-
-			if ($newAssignmentIndex > (count($categoryGroupMembers) - 1)) {
-				$newAssignmentIndex = $newAssignmentIndex % count($categoryGroupMembers);
-			}
-
-			if ($this->rrAssignmentsEntity->getOptionAutoAssignType() === 1) {
-				$this->rrAssignmentsEntity->updateLastAssignmentIndexCategoria($itilcategoriesId, $newAssignmentIndex);
-			} else {
-				$this->rrAssignmentsEntity->updateLastAssignmentIndexGrupo($itilcategoriesId, $newAssignmentIndex);
-			}
-
-			$userId = $categoryGroupMembers[$newAssignmentIndex]['UserId'];
-		}
-
-		// Atribuir o ticket ao técnico selecionado
-		$ticketId = $this->getTicketId($item);
-		$this->setAssignment($ticketId, $userId, $itilcategoriesId);
-		return $userId;
-	}
-    
-
-    protected function getLastAssignmentIndex(CommonDBTM $item) {
+    protected function assignTicket(CommonDBTM $item)
+    {
         $itilcategoriesId = $this->getTicketCategory($item);
-        return $this->rrAssignmentsEntity->getLastAssignmentIndex($itilcategoriesId);
+        if (!$itilcategoriesId) {
+            return;
+        }
+        if (PluginSmartassignMenu::isNextoolModuleActive()) {
+            PluginSmartassignLogWriter::addInfo(__FUNCTION__ . ' - módulo Smart Assign do NexTool ativo: plugin não atribui');
+            return;
+        }
+
+        // Categoria desativada (ou inexistente) no plugin: nada a fazer
+        $lastAssignmentIndex = $this->rrAssignmentsEntity->getLastAssignmentIndex($itilcategoriesId);
+        if ($lastAssignmentIndex === false) {
+            PluginSmartassignLogWriter::addDebug(__FUNCTION__ . ' - categoria inativa ou não configurada: ' . $itilcategoriesId);
+            return;
+        }
+
+        $groupId = $this->rrAssignmentsEntity->getGroupByItilCategory($itilcategoriesId);
+        if ($groupId === false) {
+            PluginSmartassignLogWriter::addWarning(__FUNCTION__ . ' - Grupo não encontrado para a categoria: ' . $itilcategoriesId);
+            return;
+        }
+
+        $members = $this->getGroupMembers($groupId);
+        if (count($members) === 0) {
+            PluginSmartassignLogWriter::addWarning(__FUNCTION__ . ' - Grupo sem usuários: ' . $groupId);
+            return;
+        }
+
+        $byCategory = $this->rrAssignmentsEntity->getOptionAutoAssignType() === 1;
+
+        if ($this->rrAssignmentsEntity->getOptionAutoAssignMode() === 0) {
+            // Modo balanceamento: membro do grupo com menos chamados em aberto atribuidos
+            $userId = $this->getLeastLoadedMember($members, $groupId, $itilcategoriesId, $byCategory, $this->getTicketId($item));
+        } else {
+            // Modo rodizio
+            $newAssignmentIndex = $lastAssignmentIndex === null ? 0 : $lastAssignmentIndex + 1;
+            $newAssignmentIndex = $newAssignmentIndex % count($members);
+
+            if ($byCategory) {
+                $this->rrAssignmentsEntity->updateLastAssignmentIndexCategoria($itilcategoriesId, $newAssignmentIndex);
+            } else {
+                $this->rrAssignmentsEntity->updateLastAssignmentIndexGrupo($itilcategoriesId, $newAssignmentIndex);
+            }
+            $userId = (int) $members[$newAssignmentIndex]['UserId'];
+        }
+
+        $this->setAssignment($this->getTicketId($item), $userId, $groupId);
+        PluginSmartassignLogWriter::addInfo(__FUNCTION__ . " - chamado #{$this->getTicketId($item)} atribuído ao usuário #{$userId}");
+        return $userId;
     }
 
-    protected function setAssignment($ticketId, $userId, $itilcategoriesId) {
-        /**
-         * remove any previous user assignment
-         */
-        $sqlDelete_glpi_tickets_users = <<< EOT
-            DELETE FROM glpi_tickets_users 
-            WHERE tickets_id = {$ticketId} AND type = 2;
-EOT;
-        PluginSmartAssignLogger::addWarning(__FUNCTION__ . ' - sqlDelete_glpi_tickets_users: ' . $sqlDelete_glpi_tickets_users);
-        $this->DB->queryOrDie($sqlDelete_glpi_tickets_users, $this->DB->error());
+    /**
+     * Conta os chamados em aberto (nao solucionados/fechados) atribuidos a cada membro, na categoria
+     * (tipo Categoria) ou nas categorias do mesmo grupo (tipo Grupo). Empate: ordem de entrada no grupo.
+     */
+    protected function getLeastLoadedMember(array $members, $groupId, $itilcategoriesId, $byCategory, $currentTicketId)
+    {
+        if ($byCategory) {
+            $categories = [(int) $itilcategoriesId];
+        } else {
+            $categories = [];
+            foreach (
+                $this->DB->request([
+                    'SELECT' => ['id'],
+                    'FROM'   => 'glpi_itilcategories',
+                    'WHERE'  => ['groups_id' => (int) $groupId],
+                ]) as $row
+            ) {
+                $categories[] = (int) $row['id'];
+            }
+        }
 
-        /**
-         * remove any previous group assignment
-         */
-        $sqlDelete_glpi_groups_tickets = <<< EOT
-            DELETE FROM glpi_groups_tickets 
-            WHERE tickets_id = {$ticketId};
-EOT;
-        PluginSmartAssignLogger::addWarning(__FUNCTION__ . ' - sqlDelete_glpi_groups_tickets: ' . $sqlDelete_glpi_groups_tickets);
-        $this->DB->queryOrDie($sqlDelete_glpi_groups_tickets, $this->DB->error());
+        $userIds = array_map(static fn($m) => (int) $m['UserId'], $members);
+        $load = array_fill_keys($userIds, 0);
 
-        /**
-         * insert the new assignment, based on rr
-         */
-        $sqlInsert_glpi_tickets_users = <<< EOT
-            INSERT INTO glpi_tickets_users (tickets_id, users_id, type, use_notification, alternative_email) VALUES ({$ticketId}, {$userId}, 2, 1, '');
-EOT;
-        PluginSmartAssignLogger::addWarning(__FUNCTION__ . ' - sqlInsert_glpi_tickets_users: ' . $sqlInsert_glpi_tickets_users);
-        $this->DB->queryOrDie($sqlInsert_glpi_tickets_users, $this->DB->error());
- 
-        /**
-         * insert the new assignment, based on rr
-         */  
-        $sqlUpdate_glpi_tickets = <<< EOT
-            UPDATE glpi_tickets 
-            SET status = 2 
-            WHERE glpi_tickets.status = 1 AND glpi_tickets.id = {$ticketId};
-EOT;
-        PluginSmartAssignLogger::addWarning(__FUNCTION__ . ' - sqlUpdate_glpi_tickets: ' . $sqlUpdate_glpi_tickets);
-        $this->DB->queryOrDie($sqlUpdate_glpi_tickets, $this->DB->error());
+        $iterator = $this->DB->request([
+            'SELECT'     => ['tu.users_id', 't.id AS tickets_id'],
+            'FROM'       => 'glpi_tickets_users AS tu',
+            'INNER JOIN' => [
+                'glpi_tickets AS t' => ['ON' => ['t' => 'id', 'tu' => 'tickets_id']],
+            ],
+            'WHERE'      => [
+                'tu.type'             => self::ACTOR_ASSIGN,
+                'tu.users_id'         => $userIds,
+                't.is_deleted'        => 0,
+                't.itilcategories_id' => $categories,
+                't.id'                => ['<>', (int) $currentTicketId],
+                'NOT'                 => ['t.status' => [self::STATUS_SOLVED, self::STATUS_CLOSED]],
+            ],
+        ]);
+        $seen = [];
+        foreach ($iterator as $row) {
+            $key = $row['users_id'] . '-' . $row['tickets_id'];
+            if (!isset($seen[$key])) {
+                $seen[$key] = true;
+                $load[(int) $row['users_id']]++;
+            }
+        }
 
-        // if auto group assign is enabled assign the group too
+        // Menor carga; em empate vale a ordem de entrada no grupo
+        $chosen = $userIds[0];
+        foreach ($userIds as $uid) {
+            if ($load[$uid] < $load[$chosen]) {
+                $chosen = $uid;
+            }
+        }
+        return $chosen;
+    }
+
+    protected function setAssignment($ticketId, $userId, $groupId)
+    {
+        // Remove o tecnico e o grupo atribuidos anteriormente (requerente e observador sao preservados)
+        $this->DB->delete('glpi_tickets_users', ['tickets_id' => $ticketId, 'type' => self::ACTOR_ASSIGN]);
+        $this->DB->delete('glpi_groups_tickets', ['tickets_id' => $ticketId, 'type' => self::ACTOR_ASSIGN]);
+
+        $this->DB->insert('glpi_tickets_users', [
+            'tickets_id'        => $ticketId,
+            'users_id'          => (int) $userId,
+            'type'              => self::ACTOR_ASSIGN,
+            'use_notification'  => 1,
+            'alternative_email' => '',
+        ]);
+
+        $this->DB->update(
+            'glpi_tickets',
+            ['status' => self::STATUS_ASSIGNED],
+            ['id' => $ticketId, 'status' => self::STATUS_INCOMING]
+        );
 
         if ($this->rrAssignmentsEntity->getOptionAutoAssignGroup() === 1) {
-            $groups_id = $this->rrAssignmentsEntity->getGroupByItilCategory($itilcategoriesId);
-            $sqlInsert_glpi_tickets_groups = <<< EOT
-                    INSERT INTO glpi_groups_tickets (tickets_id, groups_id, type) VALUES ({$ticketId}, {$groups_id}, 2)
-EOT;
-            PluginSmartAssignLogger::addWarning(__FUNCTION__ . ' - sqlInsert_glpi_tickets_groups: ' . $sqlInsert_glpi_tickets_groups);
-            $this->DB->queryOrDie($sqlInsert_glpi_tickets_groups, $this->DB->error());
+            $this->DB->insert('glpi_groups_tickets', [
+                'tickets_id' => $ticketId,
+                'groups_id'  => (int) $groupId,
+                'type'       => self::ACTOR_ASSIGN,
+            ]);
         }
     }
 
-    public function itemPurged(CommonDBTM $item) {
-        PluginSmartAssignLogger::addWarning(__FUNCTION__ . ' - nothing to do');
+    public function itemPurged(CommonDBTM $item)
+    {
     }
 
-    public function itemDeleted(CommonDBTM $item) {
-        PluginSmartAssignLogger::addWarning(__FUNCTION__ . ' - nothing to do');
+    public function itemDeleted(CommonDBTM $item)
+    {
     }
-
 }

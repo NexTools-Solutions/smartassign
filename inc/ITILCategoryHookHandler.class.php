@@ -1,39 +1,28 @@
 <?php
 
-class PluginSmartAssignITILCategoryHookHandler extends CommonDBTM implements IPluginSmartAssignHookItemHandler {
-
-    public function itemAdded(CommonDBTM $item) {
-        PluginSmartAssignLogger::addWarning(__METHOD__ . " - Item Type: " . $item->getType());
+class PluginSmartassignCategoryHandler implements PluginSmartassignItemHandlerInterface
+{
+    public function itemAdded(CommonDBTM $item)
+    {
         if ($item->getType() !== 'ITILCategory') {
             return;
         }
-        PluginSmartAssignLogger::addWarning(__METHOD__ . " - ITILCategoryId: " . $this->getItilCategoryId($item));
-        $rrAssignmentsEntity = new PluginSmartAssignRRAssignmentsEntity();
-        $rrAssignmentsEntity->insertItilCategory($this->getItilCategoryId($item));
+        (new PluginSmartassignAssignmentStore())->insertItilCategory((int) $item->fields['id']);
     }
 
-    protected function getItilCategoryId(CommonDBTM $item) {
-        return $item->fields['id'];
-    }
-
-    public function itemDeleted(CommonDBTM $item) {
-        PluginSmartAssignLogger::addWarning(__METHOD__ . " - Item Type: " . $item->getType());
+    public function itemDeleted(CommonDBTM $item)
+    {
         if ($item->getType() !== 'ITILCategory') {
             return;
         }
-        PluginSmartAssignLogger::addWarning(__METHOD__ . " - ITILCategoryId: " . $this->getItilCategoryId($item));
-        $rrAssignmentsEntity = new PluginSmartAssignRRAssignmentsEntity();
-        $rrAssignmentsEntity->updateIsActive($this->getItilCategoryId($item), 0);
+        (new PluginSmartassignAssignmentStore())->updateIsActive((int) $item->fields['id'], 0);
     }
 
-    public function itemPurged(CommonDBTM $item) {
-        PluginSmartAssignLogger::addWarning(__METHOD__ . " - Item Type: " . $item->getType());
+    public function itemPurged(CommonDBTM $item)
+    {
         if ($item->getType() !== 'ITILCategory') {
             return;
         }
-        PluginSmartAssignLogger::addWarning(__METHOD__ . " - ITILCategoryId: " . $this->getItilCategoryId($item));
-        $rrAssignmentsEntity = new PluginSmartAssignRRAssignmentsEntity();
-        $rrAssignmentsEntity->deleteItilCategory($this->getItilCategoryId($item));
+        (new PluginSmartassignAssignmentStore())->deleteItilCategory((int) $item->fields['id']);
     }
-
 }

@@ -1,70 +1,87 @@
 <?php
 
+define('PLUGIN_SMARTASSIGN_VERSION', '2.3.0');
+define('PLUGIN_SMARTASSIGN_MIN_GLPI', '10.0.0');
+define('PLUGIN_SMARTASSIGN_MAX_GLPI', '12.0.99');
+
 if (!defined('PLUGIN_SMARTASSIGN_DIR')) {
     define('PLUGIN_SMARTASSIGN_DIR', __DIR__);
 }
 
 require_once PLUGIN_SMARTASSIGN_DIR . '/inc/logger.class.php';
-require_once PLUGIN_SMARTASSIGN_DIR . '/inc/request.class.php';
 require_once PLUGIN_SMARTASSIGN_DIR . '/inc/config.class.php';
+require_once PLUGIN_SMARTASSIGN_DIR . '/inc/RRAssignmentsEntity.class.php';
+require_once PLUGIN_SMARTASSIGN_DIR . '/inc/IHookItemHandler.php';
+require_once PLUGIN_SMARTASSIGN_DIR . '/inc/TicketHookHandler.class.php';
+require_once PLUGIN_SMARTASSIGN_DIR . '/inc/ITILCategoryHookHandler.class.php';
+require_once PLUGIN_SMARTASSIGN_DIR . '/inc/config.form.class.php';
 
-// Inicializa os hooks do plugin
-function plugin_init_smartassign() {
-    global $PLUGIN_HOOKS, $CFG_GLPI, $LANG;
+/**
+ * Inicializa os hooks do plugin
+ */
+function plugin_init_smartassign()
+{
+    global $PLUGIN_HOOKS;
 
     $PLUGIN_HOOKS['csrf_compliant']['smartassign'] = true;
-    $PLUGIN_HOOKS['menu_toadd']['smartassign'] = ['plugins' => 'SmartAssignConfigClass'];
 
-    // Caminho para os arquivos de tradução usando a constante
-    $localeDir = PLUGIN_SMARTASSIGN_DIR . '/locales';
-    $domain = 'smartassign';
-
-    // Configuração de gettext para carregar traduções
-    if (function_exists('bindtextdomain')) {
-        bindtextdomain($domain, $localeDir); // Define o diretório de traduções
-        textdomain($domain); // Define o domínio de tradução atual
+    $plugin = new Plugin();
+    if (!$plugin->isActivated('smartassign')) {
+        return;
     }
 
-    // Inicializa configurações do plugin
-    SmartAssignConfigClass::init();
-    SmartAssignConfigClass::loadSources();
+    $PLUGIN_HOOKS['menu_toadd']['smartassign'] = ['plugins' => 'PluginSmartassignMenu'];
+    $PLUGIN_HOOKS['config_page']['smartassign'] = 'front/config.form.php';
+
+    PluginSmartassignMenu::init();
 }
 
-// Obtém o nome e a versão do plugin @return array
-function plugin_version_smartassign() {
-    return SmartAssignConfigClass::getVersion();
+/**
+ * Nome e versao do plugin
+ */
+function plugin_version_smartassign()
+{
+    return [
+        'name'         => 'Smart Assign',
+        'version'      => PLUGIN_SMARTASSIGN_VERSION,
+        'author'       => '<a href="https://nextoolsolutions.ai">NexTool Solutions</a>',
+        'license'      => 'GPLv3',
+        'homepage'     => 'https://github.com/Richard-Especialista-GLPI/smartassign',
+        'requirements' => [
+            'glpi' => [
+                'min' => PLUGIN_SMARTASSIGN_MIN_GLPI,
+                'max' => PLUGIN_SMARTASSIGN_MAX_GLPI,
+            ],
+            'php' => [
+                'min' => '7.4',
+            ],
+        ],
+    ];
 }
 
-// Verifica os pré-requisitos antes da instalação @return boolean
-function plugin_smartassign_check_prerequisites() {
-    if (version_compare(GLPI_VERSION, SmartAssignConfigClass::$PLUGIN_SMARTASSIGN_MIN_GLPI_VERSION, '<') ||
-        version_compare(GLPI_VERSION, SmartAssignConfigClass::$PLUGIN_SMARTASSIGN_MAX_GLPI_VERSION, '>')) {
-        
-        PluginSmartAssignLogger::addCritical(__FUNCTION__ . ' - pré-requisitos não atendidos: ' . SmartAssignConfigClass::$PLUGIN_SMARTASSIGN_GLPI_VERSION_ERROR);
-        
-        if (method_exists('Plugin', 'messageIncompatible')) {
-            Plugin::messageIncompatible('core', SmartAssignConfigClass::$PLUGIN_SMARTASSIGN_GLPI_VERSION_ERROR);
-        }
+/**
+ * Pre-requisitos (o GLPI ja valida 'requirements'; mantido para GLPI < 10.0.x antigos)
+ */
+function plugin_smartassign_check_prerequisites()
+{
+    if (
+        version_compare(GLPI_VERSION, PLUGIN_SMARTASSIGN_MIN_GLPI, '<')
+        || version_compare(GLPI_VERSION, PLUGIN_SMARTASSIGN_MAX_GLPI, '>')
+    ) {
+        echo sprintf(
+            'This plugin requires GLPI >= %s and <= %s',
+            PLUGIN_SMARTASSIGN_MIN_GLPI,
+            PLUGIN_SMARTASSIGN_MAX_GLPI
+        );
         return false;
     }
-
-    PluginSmartAssignLogger::addDebug(__FUNCTION__ . ' - pré-requisitos atendidos');
     return true;
 }
 
 /**
- * Verifica o processo de configuração do plugin
- *
- * @param boolean $verbose Habilita verbosidade. Padrão é false
- * @return boolean
+ * Verifica a configuracao do plugin
  */
-function plugin_smartassign_check_config($verbose = false) {
-    if (true) {
-        return true; // Configuração válida
-    }
-
-    if ($verbose) {
-        echo "Instalado, mas não configurado";
-    }
-    return false;
+function plugin_smartassign_check_config($verbose = false)
+{
+    return true;
 }

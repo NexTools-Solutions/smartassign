@@ -1,4 +1,4 @@
-### Procurando por uma versão GLPI 11? Migramos o projeto para [🔗NexTool Solutions](https://github.com/RPGMais/nextool)
+> **Compatível com GLPI 10, 11 e 12** (versão 2.3.0). Precisa de mais, como controle de ausências dos técnicos? Conheça o módulo Smart Assign da [NexTool Solutions](https://nextoolsolutions.ai).
 
 ### Plugin Smart Assign para GLPI - Atribuição Automática de Técnicos por Categoria ou Grupo  
 

@@ -3,7 +3,7 @@
     <name>SmartAssign</name>
     <key>smartassign</key>
     <state>stable</state>
-    <logo>https://raw.githubusercontent.com/RPGMais/smartassign/main/pics/smartassign-logo.png</logo>
+    <logo>https://raw.githubusercontent.com/NexTools-Solutions/smartassign/main/pics/smartassign-logo.png</logo>
     <description>
         <short>
             <en_US>This plugin allows the assignment of a ticket using a smartassign policy.</en_US>
@@ -22,10 +22,10 @@
             <es_ES>Este plugin permite la asignación y distribución automática de tickets en función del grupo responsable de la categoría ITIL. El plugin funciona en dos modos: Balanceo, donde los tickets se distribuyen equitativamente entre los miembros del grupo, o Rotación, donde los tickets se asignan de forma alternada.</es_ES>
         </long>
     </description>
-    <homepage>https://github.com/RPGMais/smartassign</homepage>
-    <download>https://github.com/RPGMais/smartassign/releases</download>
-    <issues>https://github.com/RPGMais/smartassign/issues</issues>
-    <readme>https://raw.githubusercontent.com/RPGMais/smartassign/master/README.md</readme>
+    <homepage>https://github.com/NexTools-Solutions/smartassign</homepage>
+    <download>https://github.com/NexTools-Solutions/smartassign/releases</download>
+    <issues>https://github.com/NexTools-Solutions/smartassign/issues</issues>
+    <readme>https://raw.githubusercontent.com/NexTools-Solutions/smartassign/main/README.md</readme>
     <authors>
         <author>Richard Loureiro</author>
     </authors>
@@ -33,22 +33,22 @@
         <version>
             <num>2.3.0</num>
             <compatibility>~12.0</compatibility>
-            <download_url>https://github.com/Richard-Especialista-GLPI/smartassign/releases/download/2.3.0/smartassign-2.3.0.tar.gz</download_url>
+            <download_url>https://github.com/NexTools-Solutions/smartassign/releases/download/2.3.0/smartassign-2.3.0.tar.gz</download_url>
         </version>
         <version>
             <num>2.3.0</num>
             <compatibility>~11.0</compatibility>
-            <download_url>https://github.com/Richard-Especialista-GLPI/smartassign/releases/download/2.3.0/smartassign-2.3.0.tar.gz</download_url>
+            <download_url>https://github.com/NexTools-Solutions/smartassign/releases/download/2.3.0/smartassign-2.3.0.tar.gz</download_url>
         </version>
         <version>
             <num>2.3.0</num>
             <compatibility>~10.0</compatibility>
-            <download_url>https://github.com/Richard-Especialista-GLPI/smartassign/releases/download/2.3.0/smartassign-2.3.0.tar.gz</download_url>
+            <download_url>https://github.com/NexTools-Solutions/smartassign/releases/download/2.3.0/smartassign-2.3.0.tar.gz</download_url>
         </version>
         <version>
             <num>2.2.0</num>
             <compatibility>~10.0.0</compatibility>
-            <download_url>https://github.com/RPGMais/smartassign/releases/download/v2.2.0-beta/smartassign-v2.2.0.tar.gz</download_url>
+            <download_url>https://github.com/NexTools-Solutions/smartassign/releases/download/v2.2.0-beta/smartassign-v2.2.0.tar.gz</download_url>
         </version>
     </versions>
     <langs>
@@ -93,6 +93,6 @@
         </es_ES>
     </tags>
     <screenshots>
-        <screenshot>https://raw.githubusercontent.com/RPGMais/smartassign/refs/heads/main/pics/smartassign.png</screenshot>
+        <screenshot>https://raw.githubusercontent.com/NexTools-Solutions/smartassign/refs/heads/main/pics/smartassign.png</screenshot>
     </screenshots>
 </root>

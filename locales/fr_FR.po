@@ -87,3 +87,66 @@ msgstr "Configuration enregistrée"
 
 msgid "The NexTool Smart Assign module is active and handles ticket assignment. This plugin is paused to avoid assigning the same ticket twice."
 msgstr "Le module Smart Assign de NexTool est actif et gère l'attribution des tickets. Ce plugin est en pause pour ne pas attribuer deux fois le même ticket."
+
+msgid "Project"
+msgstr "Projet"
+
+msgid "ITIL service catalog"
+msgstr "Catalogue de services ITIL"
+
+msgid "Catalog designed with your team"
+msgstr "Catalogue conçu avec votre équipe"
+
+msgid "Categories, SLAs and forms aligned with ITIL"
+msgstr "Catégories, SLA et formulaires alignés sur ITIL"
+
+msgid "Governance with roles, approvals and indicators"
+msgstr "Gouvernance avec rôles, validations et indicateurs"
+
+msgid "Request a quote"
+msgstr "Demander un devis"
+
+msgid "Hello! I use the Smart Assign plugin in GLPI and I would like a quote to implement an ITIL service catalog with governance."
+msgstr "Bonjour ! J'utilise le plugin Smart Assign dans GLPI et je souhaite un devis pour mettre en place un catalogue de services ITIL avec gouvernance."
+
+msgid "Contract"
+msgstr "Contrat"
+
+msgid "GLPI support"
+msgstr "Support GLPI"
+
+msgid "GLPI and NexTool modules always up to date"
+msgstr "GLPI et modules NexTool toujours à jour"
+
+msgid "Environment monitored by specialists"
+msgstr "Environnement suivi par des spécialistes"
+
+msgid "Someone answers when something stops"
+msgstr "Quelqu'un répond quand quelque chose s'arrête"
+
+msgid "I want support"
+msgstr "Je veux du support"
+
+msgid "Hello! I use the Smart Assign plugin in GLPI and I would like to know about NexTool GLPI support."
+msgstr "Bonjour ! J'utilise le plugin Smart Assign dans GLPI et je souhaite en savoir plus sur le support GLPI de NexTool."
+
+msgid "Module"
+msgstr "Module"
+
+msgid "Smart Assign by NexTool"
+msgstr "Smart Assign dans NexTool"
+
+msgid "Vacations and sick leave without editing groups"
+msgstr "Congés et arrêts maladie sans modifier les groupes"
+
+msgid "Subcategories inherit the parent configuration"
+msgstr "Les sous-catégories héritent de la configuration parente"
+
+msgid "Queue panel in the top bar and a log of every decision"
+msgstr "Panneau des files dans la barre supérieure et journal de chaque décision"
+
+msgid "Discover the module"
+msgstr "Découvrir le module"
+
+msgid "Most chosen"
+msgstr "Le plus choisi"

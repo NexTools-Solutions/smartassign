@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Adicionado
+- Banner de serviços da NexTool no topo da configuração (catálogo ITIL, suporte GLPI e o módulo Smart Assign do NexTool).
+
 ## [2.3.0] - 2026-12-14
 
 ### Adicionado

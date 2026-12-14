@@ -87,3 +87,66 @@ msgstr "Configuration saved"
 
 msgid "The NexTool Smart Assign module is active and handles ticket assignment. This plugin is paused to avoid assigning the same ticket twice."
 msgstr "The NexTool Smart Assign module is active and handles ticket assignment. This plugin is paused to avoid assigning the same ticket twice."
+
+msgid "Project"
+msgstr "Project"
+
+msgid "ITIL service catalog"
+msgstr "ITIL service catalog"
+
+msgid "Catalog designed with your team"
+msgstr "Catalog designed with your team"
+
+msgid "Categories, SLAs and forms aligned with ITIL"
+msgstr "Categories, SLAs and forms aligned with ITIL"
+
+msgid "Governance with roles, approvals and indicators"
+msgstr "Governance with roles, approvals and indicators"
+
+msgid "Request a quote"
+msgstr "Request a quote"
+
+msgid "Hello! I use the Smart Assign plugin in GLPI and I would like a quote to implement an ITIL service catalog with governance."
+msgstr "Hello! I use the Smart Assign plugin in GLPI and I would like a quote to implement an ITIL service catalog with governance."
+
+msgid "Contract"
+msgstr "Contract"
+
+msgid "GLPI support"
+msgstr "GLPI support"
+
+msgid "GLPI and NexTool modules always up to date"
+msgstr "GLPI and NexTool modules always up to date"
+
+msgid "Environment monitored by specialists"
+msgstr "Environment monitored by specialists"
+
+msgid "Someone answers when something stops"
+msgstr "Someone answers when something stops"
+
+msgid "I want support"
+msgstr "I want support"
+
+msgid "Hello! I use the Smart Assign plugin in GLPI and I would like to know about NexTool GLPI support."
+msgstr "Hello! I use the Smart Assign plugin in GLPI and I would like to know about NexTool GLPI support."
+
+msgid "Module"
+msgstr "Module"
+
+msgid "Smart Assign by NexTool"
+msgstr "Smart Assign by NexTool"
+
+msgid "Vacations and sick leave without editing groups"
+msgstr "Vacations and sick leave without editing groups"
+
+msgid "Subcategories inherit the parent configuration"
+msgstr "Subcategories inherit the parent configuration"
+
+msgid "Queue panel in the top bar and a log of every decision"
+msgstr "Queue panel in the top bar and a log of every decision"
+
+msgid "Discover the module"
+msgstr "Discover the module"
+
+msgid "Most chosen"
+msgstr "Most chosen"

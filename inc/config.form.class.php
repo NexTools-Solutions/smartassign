@@ -28,6 +28,7 @@ class PluginSmartassignConfigForm
         if (PluginSmartassignMenu::isNextoolModuleActive()) {
             echo "<div class='alert alert-info'>" . self::e(__('The NexTool Smart Assign module is active and handles ticket assignment. This plugin is paused to avoid assigning the same ticket twice.', 'smartassign')) . '</div>';
         }
+        echo PluginSmartassignOffer::render();
         $this->displayContent();
     }
 

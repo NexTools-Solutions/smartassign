@@ -2,10 +2,13 @@
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-15
+
 ### Adicionado
-- Banner de serviços da NexTool no topo da configuração (catálogo ITIL, suporte GLPI e o módulo Smart Assign do NexTool).
+- Vitrine da NexTool no topo da página do plugin, com as soluções da NexTool e efeito ao passar o mouse.
 - Página do plugin com abas verticais: Configurações, Categorias e Sobre.
 - Aba Categorias na grade nativa do GLPI (paginação, busca, colunas, exportação) com ações em massa Ativar e Desativar.
+- Aba Sobre com o funcionamento do plugin, os modos de distribuição, quem é a NexTool e as informações da versão.
 
 ### Corrigido
 - Tela de configuração lenta ou travando com milhares de categorias (renderizava todas de uma vez).

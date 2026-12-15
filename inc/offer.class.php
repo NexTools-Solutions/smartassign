@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Banner de servicos da NexTool no topo da configuracao do plugin.
+ * Recursos visuais da vitrine da NexTool (CSS, animacao do fundo e links com UTM/WhatsApp).
  * Mesmo desenho do banner de oferta do NexTool (formato "plans": 3 cartoes, o do meio em destaque),
  * copiado aqui para o plugin nao depender do NexTool. Prefixo "sao-" para nao colidir com o CSS ".nxo"
  * quando o NexTool estiver instalado no mesmo GLPI. Sem fonte externa (nao vaza IP do usuario).
@@ -16,13 +16,13 @@ class PluginSmartassignOffer
         return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
     }
 
-    private static function whatsappUrl($text)
+    public static function whatsappUrl($text)
     {
         return 'https://api.whatsapp.com/send?' . http_build_query(['phone' => self::WHATSAPP_PHONE, 'text' => $text]);
     }
 
-    /** Pagina do site no idioma de quem le, com UTM do plugin. */
-    private static function siteUrl($path)
+    /** Pagina do site no idioma de quem le, com UTM do plugin ($origin = tela de onde veio o clique). */
+    public static function siteUrl($path, $origin = 'configuracao')
     {
         $lang = strtolower((string) ($_SESSION['glpilanguage'] ?? ''));
         $prefix = '';
@@ -35,74 +35,11 @@ class PluginSmartassignOffer
             'utm_source'   => 'glpi',
             'utm_medium'   => 'plugin-marketplace',
             'utm_campaign' => 'smartassign',
-            'utm_content'  => 'configuracao',
+            'utm_content'  => $origin,
         ]);
     }
 
-    private static function plans()
-    {
-        return [
-            [
-                'kind'  => __('Project', 'smartassign'),
-                'title' => __('ITIL service catalog', 'smartassign'),
-                'items' => [
-                    __('Catalog designed with your team', 'smartassign'),
-                    __('Categories, SLAs and forms aligned with ITIL', 'smartassign'),
-                    __('Governance with roles, approvals and indicators', 'smartassign'),
-                ],
-                'label' => __('Request a quote', 'smartassign'),
-                'href'  => self::whatsappUrl(__('Hello! I use the Smart Assign plugin in GLPI and I would like a quote to implement an ITIL service catalog with governance.', 'smartassign')),
-            ],
-            [
-                'kind'  => __('Contract', 'smartassign'),
-                'title' => __('GLPI support', 'smartassign'),
-                'hot'   => true,
-                'items' => [
-                    __('GLPI and NexTool modules always up to date', 'smartassign'),
-                    __('Environment monitored by specialists', 'smartassign'),
-                    __('Someone answers when something stops', 'smartassign'),
-                ],
-                'label' => __('I want support', 'smartassign'),
-                'href'  => self::whatsappUrl(__('Hello! I use the Smart Assign plugin in GLPI and I would like to know about NexTool GLPI support.', 'smartassign')),
-            ],
-            [
-                'kind'  => __('Module', 'smartassign'),
-                'title' => __('Smart Assign by NexTool', 'smartassign'),
-                'items' => [
-                    __('Vacations and sick leave without editing groups', 'smartassign'),
-                    __('Subcategories inherit the parent configuration', 'smartassign'),
-                    __('Queue panel in the top bar and a log of every decision', 'smartassign'),
-                ],
-                'label' => __('Discover the module', 'smartassign'),
-                'href'  => self::siteUrl('/plugins-glpi/smart-assign'),
-            ],
-        ];
-    }
-
-    public static function render()
-    {
-        $out = self::assets() . '<div class="sao sao-plans"><div class="sao-grid sao-grid-3">';
-        foreach (self::plans() as $p) {
-            $hot = !empty($p['hot']);
-            $out .= '<div class="sao-plan' . ($hot ? ' sao-hot sao-night' : '') . '"' . ($hot ? ' data-sao-dots' : '') . '>';
-            if ($hot) {
-                $out .= '<canvas aria-hidden="true"></canvas>';
-            }
-            $out .= '<div class="sao-plan-top"><span class="sao-kind">' . self::e($p['kind']) . '</span>';
-            if ($hot) {
-                $out .= '<span class="sao-flag">' . self::e(__('Most chosen', 'smartassign')) . '</span>';
-            }
-            $out .= '</div><h4>' . self::e($p['title']) . '</h4><ul class="sao-checks">';
-            foreach ($p['items'] as $it) {
-                $out .= '<li>' . self::e($it) . '</li>';
-            }
-            $out .= '</ul><a class="sao-btn ' . ($hot ? 'sao-btn-gold' : 'sao-btn-soft') . '" href="' . self::e($p['href'])
-                . '" target="_blank" rel="noopener">' . self::e($p['label']) . '</a></div>';
-        }
-        return $out . '</div></div>';
-    }
-
-    private static function assets()
+    public static function assets()
     {
         return <<<'HTML'
 <style>

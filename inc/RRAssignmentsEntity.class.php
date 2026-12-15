@@ -245,41 +245,4 @@ class PluginSmartassignAssignmentStore
     {
         return $this->getLastAssignmentIndex($itilcategoriesId) !== false;
     }
-
-    // @return array de array (id, itilcategories_id, category_name, groups_id, group_name, num_group_members, is_active)
-    public function getAll()
-    {
-        $result = [];
-        $iterator = $this->DB->request([
-            'SELECT'    => [
-                'a.id',
-                'a.itilcategories_id',
-                'c.completename AS category_name',
-                'c.groups_id',
-                'g.completename AS group_name',
-                'a.is_active',
-            ],
-            'FROM'      => $this->rrAssignmentTable . ' AS a',
-            'INNER JOIN' => [
-                'glpi_itilcategories AS c' => ['ON' => ['c' => 'id', 'a' => 'itilcategories_id']],
-            ],
-            'LEFT JOIN' => [
-                'glpi_groups AS g' => ['ON' => ['g' => 'id', 'c' => 'groups_id']],
-            ],
-            'ORDER'     => 'c.completename ASC',
-        ]);
-        foreach ($iterator as $row) {
-            $row['num_group_members'] = null;
-            if (!empty($row['groups_id']) && $row['group_name'] !== null) {
-                $count = $this->DB->request([
-                    'COUNT' => 'cpt',
-                    'FROM'  => 'glpi_groups_users',
-                    'WHERE' => ['groups_id' => (int) $row['groups_id']],
-                ])->current();
-                $row['num_group_members'] = (int) $count['cpt'];
-            }
-            $result[] = $row;
-        }
-        return $result;
-    }
 }

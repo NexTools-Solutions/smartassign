@@ -31,6 +31,21 @@
     </authors>
     <versions>
         <version>
+            <num>2.4.0</num>
+            <compatibility>~12.0</compatibility>
+            <download_url>https://github.com/NexTools-Solutions/smartassign/releases/download/2.4.0/smartassign-2.4.0.tar.gz</download_url>
+        </version>
+        <version>
+            <num>2.4.0</num>
+            <compatibility>~11.0</compatibility>
+            <download_url>https://github.com/NexTools-Solutions/smartassign/releases/download/2.4.0/smartassign-2.4.0.tar.gz</download_url>
+        </version>
+        <version>
+            <num>2.4.0</num>
+            <compatibility>~10.0</compatibility>
+            <download_url>https://github.com/NexTools-Solutions/smartassign/releases/download/2.4.0/smartassign-2.4.0.tar.gz</download_url>
+        </version>
+        <version>
             <num>2.3.0</num>
             <compatibility>~12.0</compatibility>
             <download_url>https://github.com/NexTools-Solutions/smartassign/releases/download/2.3.0/smartassign-2.3.0.tar.gz</download_url>

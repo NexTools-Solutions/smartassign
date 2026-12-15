@@ -195,3 +195,195 @@ msgstr "Segnala un problema"
 
 msgid "Based on the RoundRobin plugin by initiativa."
 msgstr "Basato sul plugin RoundRobin di initiativa."
+
+msgid "Plugin"
+msgstr "Plugin"
+
+msgid "How it works"
+msgstr "Come funziona"
+
+msgid "In the Categories tab, activate the categories that should be distributed. Each one needs a responsible group in the ITIL category."
+msgstr "Nella scheda Categorie, attiva le categorie da distribuire. Ognuna ha bisogno di un gruppo responsabile nella categoria ITIL."
+
+msgid "When a ticket is opened in an active category, the plugin picks a technician from that group."
+msgstr "Quando un ticket viene aperto in una categoria attiva, il plugin sceglie un tecnico di quel gruppo."
+
+msgid "The ticket is assigned to the technician (and to the group, if enabled in Settings) and moves to Processing (assigned)."
+msgstr "Il ticket viene assegnato al tecnico (e al gruppo, se attivato in Impostazioni) e passa a In corso (assegnato)."
+
+msgid "Technicians receive one ticket each, in sequence, regardless of volume."
+msgstr "I tecnici ricevono un ticket ciascuno, in sequenza, indipendentemente dal volume."
+
+msgid "The ticket goes to the technician with the fewest open tickets."
+msgstr "Il ticket va al tecnico con meno ticket aperti."
+
+msgid "By category"
+msgstr "Per categoria"
+
+msgid "By group"
+msgstr "Per gruppo"
+
+msgid "Each category keeps its own sequence and counts only its own tickets."
+msgstr "Ogni categoria ha la propria sequenza e conta solo i propri ticket."
+
+msgid "Categories with the same group share the sequence and the ticket count."
+msgstr "Le categorie con lo stesso gruppo condividono la sequenza e il conteggio dei ticket."
+
+msgid "IT governance that solves real problems"
+msgstr "Governance IT che risolve problemi reali"
+
+msgid "NexTool maintains this plugin and builds GLPI solutions: consulting, implementation, support, integrations, chatbots, artificial intelligence and a catalog of plugins, free and licensed, that run on GLPI 10, 11 and 12."
+msgstr "NexTool mantiene questo plugin e crea soluzioni per GLPI: consulenza, implementazione, supporto, integrazioni, chatbot, intelligenza artificiale e un catalogo di plugin, gratuiti e con licenza, compatibili con GLPI 10, 11 e 12."
+
+msgid "NexTool plugins"
+msgstr "Plugin NexTool"
+
+msgid "Free and licensed plugins for GLPI: install only the ones you need."
+msgstr "Plugin gratuiti e con licenza per GLPI: installa solo quelli che ti servono."
+
+msgid "Chatbot with AI"
+msgstr "Chatbot con IA"
+
+msgid "Tickets opened and followed through Teams, WhatsApp, Telegram, Slack and Discord."
+msgstr "Ticket aperti e seguiti tramite Teams, WhatsApp, Telegram, Slack e Discord."
+
+msgid "Integrations and API"
+msgstr "Integrazioni e API"
+
+msgid "GLPI connected to ERPs, SaaS and monitoring through API, webhooks and n8n."
+msgstr "GLPI collegato a ERP, SaaS e monitoraggio tramite API, webhook e n8n."
+
+msgid "Artificial intelligence"
+msgstr "Intelligenza artificiale"
+
+msgid "Copilots and service automations with generative AI on your data."
+msgstr "Copiloti e automazioni del servizio con IA generativa sui tuoi dati."
+
+msgid "GLPI implementation"
+msgstr "Implementazione di GLPI"
+
+msgid "GLPI installed and configured for your processes."
+msgstr "GLPI installato e configurato per i tuoi processi."
+
+msgid "Your environment monitored and kept up to date by specialists."
+msgstr "Il tuo ambiente seguito e aggiornato da specialisti."
+
+msgid "Consulting and compliance"
+msgstr "Consulenza e compliance"
+
+msgid "Processes, SLAs and audits with ITIL 4, ISO 27001 and COBIT."
+msgstr "Processi, SLA e audit con ITIL 4, ISO 27001 e COBIT."
+
+msgid "Data migration"
+msgstr "Migrazione dei dati"
+
+msgid "Tickets and history brought from other tools into GLPI."
+msgstr "Ticket e cronologia portati da altri strumenti in GLPI."
+
+msgid "Hello! I use the Smart Assign plugin in GLPI and I would like to talk to a NexTool specialist."
+msgstr "Ciao! Uso il plugin Smart Assign in GLPI e vorrei parlare con uno specialista NexTool."
+
+msgid "Talk to a specialist"
+msgstr "Parla con uno specialista"
+
+msgid "See all plugins"
+msgstr "Vedi tutti i plugin"
+
+msgid "New version"
+msgstr "Nuova versione"
+
+msgid "Discover Smart Assign V2"
+msgstr "Scopri Smart Assign V2"
+
+msgid "Catalog"
+msgstr "Catalogo"
+
+msgid "Automations, integrations, digital signature, AI and productivity"
+msgstr "Automazioni, integrazioni, firma digitale, IA e produttività"
+
+msgid "Free and licensed modules in a single plugin"
+msgstr "Moduli gratuiti e con licenza in un unico plugin"
+
+msgid "Compatible with GLPI 10, 11 and 12"
+msgstr "Compatibile con GLPI 10, 11 e 12"
+
+msgid "See the plugins"
+msgstr "Vedi i plugin"
+
+msgid "Tailor-made"
+msgstr "Su misura"
+
+msgid "Development for GLPI"
+msgstr "Sviluppo per GLPI"
+
+msgid "Custom plugins: new tabs, workflows and reports"
+msgstr "Plugin su misura: nuove schede, workflow e report"
+
+msgid "Integrations with APIs, n8n and ERPs"
+msgstr "Integrazioni con API, n8n ed ERP"
+
+msgid "Automations for your process, with documentation"
+msgstr "Automazioni per il tuo processo, con documentazione"
+
+msgid "Hello! I use the Smart Assign plugin in GLPI and I would like a quote for a plugin, automation or integration for GLPI."
+msgstr "Ciao! Uso il plugin Smart Assign in GLPI e vorrei un preventivo per un plugin, un’automazione o un’integrazione per GLPI."
+
+msgid "Featured"
+msgstr "In evidenza"
+
+msgid "Who we are"
+msgstr "Chi siamo"
+
+msgid "NexTool Solutions brings together governance, GLPI and automation to build IT operations that work day to day."
+msgstr "NexTool Solutions unisce governance, GLPI e automazione per strutturare operazioni IT che funzionano ogni giorno."
+
+msgid "Founded in 2025"
+msgstr "Fondata nel 2025"
+
+msgid "Based in São Paulo, Brazil"
+msgstr "Sede a San Paolo, Brasile"
+
+msgid "100% remote service"
+msgstr "Assistenza 100% da remoto"
+
+msgid "Specialists in GLPI, ITSM and automation"
+msgstr "Specialisti in GLPI, ITSM e automazioni"
+
+msgid "What defines us"
+msgstr "Cosa ci definisce"
+
+msgid "GLPI specialization"
+msgstr "Specializzazione GLPI"
+
+msgid "Our own plugins, implementations and technical support with real depth in the GLPI ecosystem."
+msgstr "Plugin propri, implementazioni e supporto tecnico con reale profondità nell'ecosistema GLPI."
+
+msgid "Complete corporate stack"
+msgstr "Stack aziendale completo"
+
+msgid "Cloud, observability, identity and automations integrated under a single technical partner."
+msgstr "Cloud, osservabilità, identità e automazioni integrate con un unico partner tecnico."
+
+msgid "Governance and compliance"
+msgstr "Governance e compliance"
+
+msgid "Deliveries guided by ITIL 4, ISO 27001, ISO 20000 and COBIT for environments that need compliance."
+msgstr "Consegne orientate a ITIL 4, ISO 27001, ISO 20000 e COBIT per ambienti che richiedono conformità."
+
+msgid "Delivery with guarantee"
+msgstr "Consegna con garanzia"
+
+msgid "We map the scenario, build a plan with quick wins and deliver with a guarantee of results."
+msgstr "Mappiamo lo scenario, strutturiamo un piano con quick win e consegniamo con garanzia di risultato."
+
+msgid "Get to know NexTool"
+msgstr "Scopri NexTool"
+
+msgid "Distribution modes"
+msgstr "Modalità di distribuzione"
+
+msgid "Founded in 2025 and based in São Paulo, Brazil, it works 100% remotely, with specialists in GLPI, ITSM and automation."
+msgstr "Fondata nel 2025 e con sede a San Paolo (Brasile), lavora al 100% da remoto, con specialisti in GLPI, ITSM e automazioni."
+
+msgid "Version information"
+msgstr "Informazioni sulla versione"

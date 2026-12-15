@@ -150,3 +150,48 @@ msgstr "Découvrir le module"
 
 msgid "Most chosen"
 msgstr "Le plus choisi"
+
+msgid "Settings"
+msgstr "Paramètres"
+
+msgid "Categories"
+msgstr "Catégories"
+
+msgid "About"
+msgstr "À propos"
+
+msgid "Activate"
+msgstr "Activer"
+
+msgid "Deactivate"
+msgstr "Désactiver"
+
+msgid "Only categories with a responsible group can receive automatic assignment. Select categories and use the Actions button to activate or deactivate them."
+msgstr "Seules les catégories avec un groupe responsable reçoivent l'attribution automatique. Sélectionnez les catégories et utilisez le bouton Actions pour les activer ou les désactiver."
+
+msgid "Automatically assigns new tickets to the technicians of the group responsible for the ITIL category, by rotation or by balancing the open tickets of each technician."
+msgstr "Attribue les nouveaux tickets aux techniciens du groupe responsable de la catégorie ITIL, par rotation ou en équilibrant les tickets ouverts de chaque technicien."
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+msgid "and"
+msgstr "et"
+
+msgid "License"
+msgstr "Licence"
+
+msgid "Maintained by"
+msgstr "Maintenu par"
+
+msgid "Source code"
+msgstr "Code source"
+
+msgid "Report an issue"
+msgstr "Signaler un problème"
+
+msgid "Based on the RoundRobin plugin by initiativa."
+msgstr "Basé sur le plugin RoundRobin de initiativa."

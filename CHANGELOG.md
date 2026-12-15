@@ -4,6 +4,12 @@
 
 ### Adicionado
 - Banner de serviços da NexTool no topo da configuração (catálogo ITIL, suporte GLPI e o módulo Smart Assign do NexTool).
+- Página do plugin com abas verticais: Configurações, Categorias e Sobre.
+- Aba Categorias na grade nativa do GLPI (paginação, busca, colunas, exportação) com ações em massa Ativar e Desativar.
+
+### Corrigido
+- Tela de configuração lenta ou travando com milhares de categorias (renderizava todas de uma vez).
+- Salvar com mais de cerca de 990 categorias descartava as excedentes em silêncio (limite max_input_vars do PHP).
 
 ## [2.3.0] - 2026-12-14
 

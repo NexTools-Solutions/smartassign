@@ -20,6 +20,7 @@ function plugin_smartassign_install()
 {
     $rrAssignmentsEntity = new PluginSmartassignAssignmentStore();
     $rrAssignmentsEntity->init();
+    PluginSmartassignAssignment::installDisplayPreferences();
     return true;
 }
 
@@ -32,6 +33,7 @@ function plugin_smartassign_uninstall()
 {
     $rrAssignmentsEntity = new PluginSmartassignAssignmentStore();
     $rrAssignmentsEntity->cleanUp();
+    PluginSmartassignAssignment::uninstallDisplayPreferences();
     return true;
 }
 

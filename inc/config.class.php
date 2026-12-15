@@ -103,4 +103,73 @@ class PluginSmartassignMenu extends CommonGLPI
     {
         return 'fas fa-user-check';
     }
+
+    // ------------------------------------------------------------------ abas da pagina do plugin
+
+    /** Abas na vertical, como nas telas do NexTool (atribuido aqui: no GLPI 12 a propriedade e tipada). */
+    public function __construct()
+    {
+        parent::__construct();
+        $this->taborientation = 'vertical';
+    }
+
+    public const TAB_CONFIG = 1;
+    public const TAB_CATEGORIES = 2;
+    public const TAB_ABOUT = 3;
+
+    public static function getFormURL($full = true)
+    {
+        return self::getConfigUrl();
+    }
+
+    public static function getSearchURL($full = true)
+    {
+        return self::getConfigUrl();
+    }
+
+    public static function tabKey($num)
+    {
+        return self::class . '$' . (int) $num;
+    }
+
+    public function defineTabs($options = [])
+    {
+        $tabs = [];
+        $this->addStandardTab(self::class, $tabs, $options);
+        $tabs['no_all_tab'] = true;
+        return $tabs;
+    }
+
+    public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
+    {
+        if (!$item instanceof self || !static::canView()) {
+            return '';
+        }
+        return [
+            self::TAB_CONFIG     => self::createTabEntry(__('Settings', 'smartassign'), 0, self::class, 'ti ti-settings'),
+            self::TAB_CATEGORIES => self::createTabEntry(__('Categories', 'smartassign'), 0, self::class, 'ti ti-category'),
+            self::TAB_ABOUT      => self::createTabEntry(__('About', 'smartassign'), 0, self::class, 'ti ti-info-circle'),
+        ];
+    }
+
+    /** O carregador de abas nao checa direito em CommonGLPI: a checagem fica aqui. */
+    public static function displayTabContentForItem(CommonGLPI $item, $tabnum = 1, $withtemplate = 0)
+    {
+        if (!$item instanceof self || !static::canView()) {
+            return false;
+        }
+        $form = new PluginSmartassignConfigForm();
+        switch ((int) $tabnum) {
+            case self::TAB_CONFIG:
+                $form->showSettingsTab();
+                break;
+            case self::TAB_CATEGORIES:
+                $form->showCategoriesTab();
+                break;
+            case self::TAB_ABOUT:
+                $form->showAboutTab();
+                break;
+        }
+        return true;
+    }
 }

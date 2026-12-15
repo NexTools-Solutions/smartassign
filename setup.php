@@ -16,6 +16,7 @@ require_once PLUGIN_SMARTASSIGN_DIR . '/inc/TicketHookHandler.class.php';
 require_once PLUGIN_SMARTASSIGN_DIR . '/inc/ITILCategoryHookHandler.class.php';
 require_once PLUGIN_SMARTASSIGN_DIR . '/inc/config.form.class.php';
 require_once PLUGIN_SMARTASSIGN_DIR . '/inc/offer.class.php';
+require_once PLUGIN_SMARTASSIGN_DIR . '/inc/assignment.class.php';
 
 /**
  * Inicializa os hooks do plugin

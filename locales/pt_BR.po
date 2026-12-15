@@ -11,6 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.5\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "Access denied"
 msgstr "Acesso negado"
@@ -149,3 +150,48 @@ msgstr "Conhecer o módulo"
 
 msgid "Most chosen"
 msgstr "Mais escolhido"
+
+msgid "Settings"
+msgstr "Configurações"
+
+msgid "Categories"
+msgstr "Categorias"
+
+msgid "About"
+msgstr "Sobre"
+
+msgid "Activate"
+msgstr "Ativar"
+
+msgid "Deactivate"
+msgstr "Desativar"
+
+msgid "Only categories with a responsible group can receive automatic assignment. Select categories and use the Actions button to activate or deactivate them."
+msgstr "Só categorias com grupo encarregado recebem atribuição automática. Selecione as categorias e use o botão Ações para ativar ou desativar."
+
+msgid "Automatically assigns new tickets to the technicians of the group responsible for the ITIL category, by rotation or by balancing the open tickets of each technician."
+msgstr "Atribui os chamados novos aos técnicos do grupo encarregado da categoria ITIL, por rodízio ou pelo balanceamento dos chamados abertos de cada técnico."
+
+msgid "Version"
+msgstr "Versão"
+
+msgid "Compatibility"
+msgstr "Compatibilidade"
+
+msgid "and"
+msgstr "e"
+
+msgid "License"
+msgstr "Licença"
+
+msgid "Maintained by"
+msgstr "Mantido por"
+
+msgid "Source code"
+msgstr "Código-fonte"
+
+msgid "Report an issue"
+msgstr "Relatar um problema"
+
+msgid "Based on the RoundRobin plugin by initiativa."
+msgstr "Baseado no plugin RoundRobin, da initiativa."

@@ -22,12 +22,12 @@
             <es_ES>Este plugin permite la asignación y distribución automática de tickets en función del grupo responsable de la categoría ITIL. El plugin funciona en dos modos: Balanceo, donde los tickets se distribuyen equitativamente entre los miembros del grupo, o Rotación, donde los tickets se asignan de forma alternada.</es_ES>
         </long>
     </description>
-    <homepage>https://github.com/NexTools-Solutions/smartassign</homepage>
+    <homepage>https://nextoolsolutions.com/plugins-glpi?utm_source=glpi-marketplace&amp;utm_medium=catalogo&amp;utm_campaign=smartassign</homepage>
     <download>https://github.com/NexTools-Solutions/smartassign/releases</download>
     <issues>https://github.com/NexTools-Solutions/smartassign/issues</issues>
     <readme>https://raw.githubusercontent.com/NexTools-Solutions/smartassign/main/README.md</readme>
     <authors>
-        <author>Richard Loureiro</author>
+        <author>NexTool Solutions</author>
     </authors>
     <versions>
         <version>

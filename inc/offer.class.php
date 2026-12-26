@@ -41,7 +41,7 @@ class PluginSmartassignOffer
 
     public static function assets()
     {
-        return <<<'HTML'
+        $css = <<<'HTML'
 <style>
 .sao{--sao-night-1:#1f2a4a;--sao-night-2:#0f1629;--sao-night-3:#0a0f1e;--sao-cream:#fbf8ef;--sao-mist:#b9bccb;--sao-dim:#8c91a6;
   --sao-gold:#c8a24a;--sao-gold-ink:#121829;--sao-gold-text:#9a7a2c;--sao-gold-soft:rgba(200,162,74,.16);
@@ -117,7 +117,8 @@ class PluginSmartassignOffer
 @media (max-width:767.98px){.sao-hero-plans-3,.sao-hero-plans-2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:575.98px){.sao-title{font-size:1.5rem}.sao-hero .sao-title{font-size:1.25rem}.sao-strip{padding:18px}.sao-hero{padding:16px}}
 </style>
-<script>
+HTML;
+        $js = <<<'JS'
 (function () {
    // Constelação discreta nos cartões noturnos: parada com "reduzir movimento" e fora da tela.
    if (!window.HTMLCanvasElement) { return; }
@@ -158,7 +159,8 @@ class PluginSmartassignOffer
    // O script vem junto de cada tela renderizada (abas do GLPI chegam por AJAX), então basta varrer agora.
    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', scan); } else { setTimeout(scan, 0); }
 })();
-</script>
-HTML;
+JS;
+        // scriptBlock: leva o nonce da politica de seguranca de conteudo (CSP) do GLPI, quando ela existe.
+        return $css . Html::scriptBlock($js);
     }
 }

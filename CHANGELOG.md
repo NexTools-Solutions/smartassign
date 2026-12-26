@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Segurança
+- Ativar e Desativar categorias em massa exigem o direito de alterar a Configuração também na execução. Antes, a checagem existia só no menu de ações.
+
+### Alterado
+- Os scripts da página do plugin seguem a política de segurança de conteúdo (CSP) das próximas versões do GLPI 11 e 12.
+
+### Corrigido
+- Descrição e etiquetas em inglês no arquivo do catálogo do GLPI.
+
 ## [2.4.0] - 2026-12-15
 
 ### Adicionado

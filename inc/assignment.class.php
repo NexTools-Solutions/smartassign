@@ -128,6 +128,16 @@ class PluginSmartassignAssignment extends CommonDBTM
 
     public static function processMassiveActionsForOneItemtype(MassiveAction $ma, CommonDBTM $item, array $ids)
     {
+        // O core so filtra a acao ao montar o menu; o POST do processamento chega aqui sem nova checagem.
+        if (!($item instanceof self) || !in_array($ma->getAction(), ['activate', 'deactivate'], true)) {
+            $ma->itemDone($item->getType(), $ids, MassiveAction::ACTION_KO);
+            return;
+        }
+        if (!self::canUpdate()) {
+            $ma->itemDone($item->getType(), $ids, MassiveAction::ACTION_NORIGHT);
+            $ma->addMessage($item->getErrorMessage(ERROR_RIGHT));
+            return;
+        }
         $value = $ma->getAction() === 'activate' ? 1 : 0;
         $store = new PluginSmartassignAssignmentStore();
         foreach ($ids as $id) {

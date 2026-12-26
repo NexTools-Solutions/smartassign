@@ -190,8 +190,8 @@ class PluginSmartassignConfigForm
         echo "<a class='sao-btn sao-btn-gold' href='" . self::e(PluginSmartassignOffer::siteUrl('/plugins-glpi', 'vitrine')) . "' target='_blank' rel='noopener'>" . self::e(__('See all plugins', 'smartassign')) . '</a>';
         echo '</div></div>';
         // Brilho que segue o cursor nos cartoes (mesmo efeito do site da NexTool)
-        echo "<script>(function(){document.querySelectorAll('.sao-sol').forEach(function(c){if(c.__sao){return;}c.__sao=1;"
-            . "c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});});})();</script>";
+        echo Html::scriptBlock("(function(){document.querySelectorAll('.sao-sol').forEach(function(c){if(c.__sao){return;}c.__sao=1;"
+            . "c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});});})();");
     }
 
     // ------------------------------------------------------------------ aba Sobre

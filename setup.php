@@ -49,6 +49,7 @@ function plugin_version_smartassign()
         'author'       => '<a href="https://nextoolsolutions.ai">NexTool Solutions</a>',
         'license'      => 'GPLv3',
         'homepage'     => 'https://github.com/NexTools-Solutions/smartassign',
+        'csp_compliant' => true, // GLPI 11.0.15+ e 12.0.4+
         'requirements' => [
             'glpi' => [
                 'min' => PLUGIN_SMARTASSIGN_MIN_GLPI,

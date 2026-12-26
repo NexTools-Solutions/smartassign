@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [2.4.1] - 2026-12-26
+
 ### Segurança
 - Ativar e Desativar categorias em massa exigem o direito de alterar a Configuração também na execução. Antes, a checagem existia só no menu de ações.
 
